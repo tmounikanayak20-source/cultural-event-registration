@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Cultural Event Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 14px 40px;
+      font-family: Arial, sans-serif; color: #243047;
+      background: linear-gradient(135deg, #fff1f7 0%, #eaf6ff 55%, #fff8e8 100%);
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 {
+      margin: 8px 0 24px; text-align: center;
+      color: #6b3fa0; font-size: clamp(25px, 5vw, 34px); text-shadow: 1px 1px 0 #fff;
+    }
+    h2 { text-align: center; font-weight: 400; margin: 0 0 34px; }
+    form { border: 1px solid #d9c7ed; background: rgba(255,255,255,.88); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 35px rgba(91,65,125,.10); }
+    .field { padding: 18px 20px; border-bottom: 1px solid #e2d7ed; }
+    label, .field-title { display: block; margin-bottom: 14px; font-size: 18px; }
+    input, select {
+      display: block; width: 100%; min-height: 48px;
+      padding: 10px 12px; color: #243047; background: #ffffff;
+      border: 1px solid #cbbbe0; border-radius: 4px; font-size: 16px;
+    }
+    input:focus, select:focus { outline: 2px solid #8b5fc4; border-color: transparent; }
+    option { background: #ffffff; }
+    .declaration { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+    .declaration input { width: 20px; min-height: 20px; flex: 0 0 20px; margin: 2px 0 0; }
+    .actions { display: flex; justify-content: center; gap: 18px; padding: 24px 12px; }
+    button {
+      min-width: 130px; padding: 13px 22px; border-radius: 4px;
+      border: 1px solid #8b5fc4; background: linear-gradient(135deg, #7b4ab5, #e05b91); color: white; font-size: 17px;
+    }
+    button[type="reset"] { background: transparent; color: #6b3fa0; }
+    #message { text-align: center; padding: 0 16px 18px; color: #287a55; }
+    .hint { color: #68758a; font-size: 13px; margin-top: 7px; }
+    @media (max-width: 420px) {
+      body { padding-left: 10px; padding-right: 10px; }
+      .field { padding: 16px 13px; }
+      .actions { gap: 10px; }
+      button { min-width: 115px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>College Cultural Event Registration</h1>
+    <h2>Registration Form</h2>
+
+    <form id="registrationForm">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric"
+               autocomplete="tel" pattern="[0-9]{10}" maxlength="10"
+               placeholder="Enter 10-digit mobile number" required>
+        <div class="hint">Enter a 10-digit mobile number.</div>
+      </div>
+
+      <div class="field">
+        <label for="college">College Name</label>
+        <input id="college" name="college" type="text" required>
+      </div>
+
+      <div class="field">
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+          <option value="">Select Department</option>
+          <option>Computer Science</option>
+          <option>Information Science</option>
+          <option>Electronics and Communication</option>
+          <option>Electrical and Electronics</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="event">Select Event</label>
+        <select id="event" name="event" required>
+          <option value="">Select one cultural event</option>
+          <option>Dancing</option>
+          <option>Singing</option>
+          <option>Craft Cutting</option>
+          <option>Clay Pot Making</option>
+          <option>Drama</option>
+          <option>Fashion Show</option>
+          <option>Art and Drawing</option>
+          <option>Mehndi</option>
+          <option>Rangoli</option>
+          <option>Photography</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Declaration</span>
+        <label class="declaration" for="declaration">
+          <input id="declaration" name="declaration" type="checkbox" required>
+          <span>I confirm that the information provided is correct.</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      message.textContent =
+        'Form checked successfully. Connect a submission service or database to receive and save registrations.';
+    });
+
+    form.addEventListener('reset', function () {
+      message.textContent = '';
+    });
+  </script>
+</body>
+</html>
